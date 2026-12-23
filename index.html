@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Directo — Comunicación push-to-talk para equipos y empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#eef0f2;
+    --bg-2:#ffffff;
+    --ink:#121417;
+    --muted:#5b636e;
+    --line:#d9dde2;
+    --yellow:#ffd400;
+    --yellow-2:#f5c400;
+    --black:#101114;
+    --black-2:#1a1b1f;
+    --red:#e5392e;
+    --green:#1db954;
+    --phone-bg:#141518;
+    --phone-panel:#1e2024;
+    --phone-line:#2e3036;
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e0f11;
+      --bg-2:#17181c;
+      --ink:#f2f3f5;
+      --muted:#a7adb8;
+      --line:#2a2c31;
+      --phone-bg:#0b0c0e;
+      --phone-panel:#17181c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 18px 36px}
+
+  /* ---------- TOP DOWNLOAD ---------- */
+  .topbar{
+    background:var(--black);color:#fff;border-radius:22px;padding:18px 18px 20px;position:relative;overflow:hidden;
+    border:1px solid #000;
+  }
+  .topbar::after{content:"";position:absolute;inset:auto -40px -70px auto;width:260px;height:260px;background:radial-gradient(circle, rgba(255,212,0,.28), transparent 65%);pointer-events:none}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:46px;height:46px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;flex:0 0 auto}
+  .brand-mark svg{width:28px;height:28px}
+  .brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.04em;font-size:32px;line-height:1;text-transform:uppercase}
+  .brand-sub{font-size:13px;color:#c9cdd4;font-weight:600;letter-spacing:.02em;margin-top:2px}
+  .badge-android{display:inline-flex;align-items:center;gap:7px;background:#232428;border:1px solid #35373d;color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px}
+  .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(29,185,84,.18)}
+  .download-btn{
+    margin-top:16px;position:relative;z-index:1;width:100%;border:0;cursor:pointer;
+    background:var(--yellow);color:#111;border-radius:16px;padding:18px 16px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;flex-wrap:wrap;max-width:100%;
+    box-shadow:0 10px 0 #b89600, 0 18px 30px rgba(0,0,0,.35);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .download-btn:active{transform:translateY(4px);box-shadow:0 6px 0 #b89600, 0 12px 20px rgba(0,0,0,.3)}
+  .dl-left{display:flex;align-items:center;gap:14px;min-width:0}
+  .dl-icon{width:52px;height:52px;border-radius:12px;background:#111;color:var(--yellow);display:grid;place-items:center;flex:0 0 auto}
+  .dl-title{font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:.95;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .dl-sub{font-weight:700;font-size:14px;margin-top:4px}
+  .dl-pill{flex:0 0 auto;background:#111;color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;padding:9px 11px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+  .top-slogan{position:relative;z-index:1;margin:18px 2px 0;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.015em;line-height:1.02;font-size:clamp(30px,5.4vw,44px);color:#fff}
+  .top-slogan em{font-style:normal;color:var(--yellow)}
+  .top-slogan-sub{position:relative;z-index:1;margin:10px 2px 0;color:#d5d8de;font-size:15px;line-height:1.5;max-width:640px}
+  .top-slogan-sub strong{color:#fff}
+  .top-note{position:relative;z-index:1;margin:12px 2px 0;color:#d5d8de;font-size:14px;line-height:1.45}
+  .top-note strong{color:#fff}
+  a.download-btn{text-decoration:none;color:#111}
+  .wa-invite-btn{
+    margin-top:12px;position:relative;z-index:1;width:100%;text-decoration:none;
+    background:#25d366;color:#062e14;border-radius:16px;padding:15px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    box-shadow:0 8px 0 #128c4a, 0 16px 28px rgba(0,0,0,.32);
+    transition:transform .08s ease, box-shadow .08s ease;font-weight:800;
+  }
+  .wa-invite-btn:active{transform:translateY(4px);box-shadow:0 4px 0 #128c4a, 0 10px 18px rgba(0,0,0,.3)}
+  .wa-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .wa-icon{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:0 0 auto;color:#128c4a}
+  .wa-title{font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:.95;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#062e14}
+  .wa-sub{font-size:13.5px;font-weight:700;margin-top:3px;color:#0a3d1e;line-height:1.35}
+  .wa-pill{flex:0 0 auto;background:#062e14;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:8px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+  .wa-card-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;width:100%;
+    background:#25d366;color:#062e14;border-radius:14px;padding:15px 16px;font-weight:800;font-size:16.5px;min-height:54px;
+    box-shadow:0 6px 0 #128c4a;text-align:center;
+  }
+  .wa-card-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #128c4a}
+  .invite-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media (max-width:640px){ .invite-flow{grid-template-columns:1fr} }
+  .invite-step{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px}
+  .invite-step strong{display:block;font-size:15.5px}
+  .invite-step p{margin:4px 0 0}
+
+  /* ---------- LAYOUT ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;margin-top:22px;align-items:start}
+  .grid > *{min-width:0}
+  @media (max-width: 880px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card + .card{margin-top:16px}
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:.95}
+  h1{font-size:44px;font-weight:800}
+  h2{font-size:28px;font-weight:800}
+  h3{font-size:20px;font-weight:700}
+  p{line-height:1.55}
+  .lead{font-size:18px;color:var(--ink);margin:12px 0 0}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg);padding:8px 11px;border-radius:999px}
+  .tag b{color:inherit}
+
+  .steps{display:grid;gap:12px;margin-top:14px}
+  .step{display:flex;gap:13px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .step-num{width:38px;height:38px;border-radius:10px;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){ .step-num{background:var(--yellow);color:#111} }
+  .step p{margin:4px 0 0}
+
+  .install-brands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  @media (max-width:560px){ .install-brands{grid-template-columns:1fr} }
+  .install-brand{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px}
+  .install-brand strong{display:block;font-size:15px}
+  .install-brand p{margin:4px 0 0}
+  .install-tip{margin-top:12px;border-radius:14px;padding:13px 14px;background:#fff7cc;border:1px solid #e8d46a;color:#4a3d00;font-size:14px;line-height:1.5}
+  @media (prefers-color-scheme: dark){ .install-tip{background:#2a260f;border-color:#5a4f16;color:#ffe97a} }
+  .playprotect-alert{display:flex;gap:13px;align-items:flex-start;margin-top:12px;border-radius:16px;padding:16px;background:#fff3cd;border:2px solid #e5392e;color:#3d0a06}
+  .playprotect-alert .pp-icon{width:42px;height:42px;border-radius:12px;background:#e5392e;color:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:22px;line-height:1}
+  .playprotect-alert strong{display:block;font-size:16px;line-height:1.25}
+  .playprotect-alert p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:#5c130c}
+  @media (prefers-color-scheme: dark){ .playprotect-alert{background:#331512;border-color:#e5392e;color:#ffe1dc} .playprotect-alert p{color:#ffd9d4} }
+
+  /* phone form mock */
+  .phone-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .phone-form input{
+    flex:1 1 200px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600;outline:none;
+  }
+  .phone-form input:focus{border-color:var(--yellow-2);box-shadow:0 0 0 4px rgba(255,212,0,.22)}
+  .btn{border:0;cursor:pointer;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;min-height:48px}
+  .btn-black{background:var(--black);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-black{background:var(--yellow);color:#111} }
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .form-msg{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;background:#fff7cc;border:1px solid #e8d46a;color:#4a3d00;font-size:14px;line-height:1.5}
+  @media (prefers-color-scheme: dark){ .form-msg{background:#2a260f;border-color:#5a4f16;color:#ffe97a} }
+  .form-msg.show{display:block}
+  .form-msg.ok{background:#e6f7ec;border-color:#9fd8b4;color:#0d3d1e}
+  .form-msg.err{background:#fdecea;border-color:#f0b3ad;color:#5c130c}
+  @media (prefers-color-scheme: dark){
+    .form-msg.ok{background:#12351e;border-color:#245233;color:#b9f0cb}
+    .form-msg.err{background:#331512;border-color:#6b241d;color:#ffd9d4}
+  }
+
+  /* ---------- PROBAR EN PLAY STORE ---------- */
+  .play-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#111;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 13px;border-radius:999px}
+  .play-badge svg{flex:0 0 auto}
+  .btn-yellow{background:var(--yellow);color:#111;box-shadow:0 5px 0 #b89600;padding:12px 22px;font-size:16px}
+  .btn-yellow:active{transform:translateY(3px);box-shadow:0 2px 0 #b89600}
+  .btn-yellow[disabled]{opacity:.65;cursor:wait;transform:none}
+
+  .android-note{
+    border-radius:var(--radius);padding:18px 20px;background:#0f2e1a;color:#eafff1;border:1px solid #17452a;
+  }
+  @media (prefers-color-scheme: light){ .android-note{background:#e9f9ee;color:#12351e;border-color:#bfe8cc} }
+  .android-note h2{font-size:24px}
+  .android-note p{margin:8px 0 0}
+
+  .sound-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:520px){ .sound-row{grid-template-columns:1fr} }
+  .sound-btn{
+    cursor:pointer;text-align:left;border-radius:16px;padding:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    display:flex;gap:12px;align-items:center;min-height:64px;width:100%;
+  }
+  .sound-btn:active{transform:scale(.99)}
+  .sound-ico{width:44px;height:44px;border-radius:12px;background:var(--black);color:var(--yellow);display:grid;place-items:center;flex:0 0 auto;font-size:20px}
+  @media (prefers-color-scheme: dark){ .sound-ico{background:var(--yellow);color:#111} }
+
+  /* ---------- PHONE DEMO ---------- */
+  .phone-col{position:sticky;top:14px}
+  @media (max-width:880px){ .phone-col{position:static} }
+  .phone-shell{
+    max-width:400px;margin:0 auto;background:#050506;border-radius:42px;padding:12px;
+    box-shadow:0 24px 60px rgba(0,0,0,.28), inset 0 0 0 2px #26272b;
+  }
+  .phone{
+    background:var(--phone-bg);color:#f4f5f6;border-radius:32px;overflow:hidden;position:relative;min-height:720px;display:flex;flex-direction:column;
+  }
+  .punch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#000;border:2px solid #222;z-index:5}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:30px 18px 6px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#c9ccd2}
+  .screen-head{padding:10px 16px 12px;border-bottom:1px solid var(--phone-line)}
+  .screen-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .user-chip{display:flex;align-items:center;gap:10px;min-width:0}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:20px;flex:0 0 auto}
+  .user-name{font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .user-status{font-size:13px;color:#9be7b1;font-weight:700;display:flex;align-items:center;gap:6px}
+  .user-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--phone-line);background:var(--phone-panel);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+
+  .floor{
+    margin:12px 16px 0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#17301f;border:1px solid #245233;color:#d8ffe2;transition:all .2s;
+  }
+  .floor.busy{background:#3a1714;border-color:#6b241d;color:#ffd9d4}
+  .floor.tx{background:#3a3200;border-color:#7a6800;color:#fff3a6}
+  .floor-label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .floor-value{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+  .floor-light{width:14px;height:14px;border-radius:50%;background:var(--green);flex:0 0 auto;box-shadow:0 0 0 6px rgba(29,185,84,.15)}
+  .floor.busy .floor-light{background:var(--red);box-shadow:0 0 0 6px rgba(229,57,46,.15)}
+  .floor.tx .floor-light{background:var(--yellow);box-shadow:0 0 0 6px rgba(255,212,0,.18)}
+
+  .channels{padding:14px 16px 4px}
+  .channels-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0aa;font-weight:800;margin-bottom:10px}
+  .channel{
+    width:100%;text-align:left;cursor:pointer;border:1.5px solid var(--phone-line);background:var(--phone-panel);color:#fff;border-radius:16px;
+    padding:13px 14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;min-height:62px;
+  }
+  .channel.active{border-color:var(--yellow);background:#26241a;box-shadow:inset 0 0 0 1px var(--yellow)}
+  .ch-ico{width:42px;height:42px;border-radius:12px;background:#2b2d33;display:grid;place-items:center;flex:0 0 auto;font-size:19px}
+  .channel.active .ch-ico{background:var(--yellow);color:#111}
+  .ch-main{flex:1;min-width:0}
+  .ch-name{font-weight:800;line-height:1.1}
+  .ch-meta{font-size:13px;color:#aeb4be;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch-presence{font-size:12px;font-weight:800;color:#9be7b1;white-space:nowrap}
+  .ch-presence.few{color:#c8cdd5}
+
+  .tx-log{margin:6px 16px 0;background:#0f1012;border:1px dashed #33353c;border-radius:14px;padding:11px 13px;min-height:58px}
+  .tx-log-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8b9099}
+  .tx-log-text{font-weight:700;margin-top:4px;line-height:1.35}
+  .wave{display:none;align-items:flex-end;gap:3px;height:22px;margin-top:8px}
+  .wave.on{display:flex}
+  .wave span{width:5px;background:var(--yellow);border-radius:99px;animation:wv .7s ease-in-out infinite}
+  .wave span:nth-child(2){animation-delay:.08s}.wave span:nth-child(3){animation-delay:.16s}.wave span:nth-child(4){animation-delay:.24s}.wave span:nth-child(5){animation-delay:.32s}.wave span:nth-child(6){animation-delay:.4s}.wave span:nth-child(7){animation-delay:.48s}
+  @keyframes wv{0%,100%{height:6px}50%{height:22px}}
+  @media (prefers-reduced-motion: reduce){ .wave span{animation:none;height:14px} }
+
+  .ptt-zone{margin-top:auto;padding:16px 16px 8px;text-align:center}
+  .ptt-hint{font-size:13px;color:#aeb4be;font-weight:600;margin-bottom:12px}
+  .ptt-wrap{position:relative;width:196px;height:196px;margin:0 auto}
+  .ptt-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #33353c}
+  .ptt-ring.pulse{animation:pulse 1s ease-out infinite;border-color:rgba(255,212,0,.7)}
+  @keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.14);opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .ptt-ring.pulse{animation:none} }
+  .ptt{
+    position:absolute;inset:14px;border-radius:50%;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;
+    background:radial-gradient(circle at 35% 30%, #ffe95c, var(--yellow) 55%, var(--yellow-2));
+    color:#111;box-shadow:0 12px 0 #9a7d00, 0 22px 36px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.65);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    transition:transform .07s ease, box-shadow .07s ease;
+  }
+  .ptt:active, .ptt.transmitting{transform:translateY(7px) scale(.985);box-shadow:0 5px 0 #9a7d00, 0 12px 22px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.5);background:radial-gradient(circle at 35% 30%, #ffef8a, #ffdf1a 55%, #eabd00)}
+  .ptt-mic{font-size:38px;line-height:1}
+  .ptt-text{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.06em;font-size:22px;text-transform:uppercase;line-height:1}
+  .ptt-sub{font-size:12px;font-weight:700;opacity:.75}
+  .demo-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 18px}
+  .demo-btn{cursor:pointer;border-radius:13px;border:1.5px solid var(--phone-line);background:var(--phone-panel);color:#fff;padding:12px 10px;font-weight:800;font-size:14px;min-height:52px}
+  .demo-btn.alert{border-color:#6b241d;background:#2a1412;color:#ffb9b2}
+  .demo-btn:active{transform:scale(.99)}
+
+  /* incoming alert overlay */
+  .alert-overlay{
+    position:absolute;inset:0;z-index:20;display:none;place-items:center;padding:22px;text-align:center;
+    background:rgba(8,8,10,.92);
+  }
+  .alert-overlay.show{display:grid}
+  .alert-card{width:100%}
+  .alert-overlay.shaking .alert-card{animation:shake .45s linear 3}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-.6deg)}40%{transform:translateX(7px) rotate(.6deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  @media (prefers-reduced-motion: reduce){ .alert-overlay.shaking .alert-card{animation:none} }
+  .alert-flash{width:86px;height:86px;margin:0 auto 14px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:40px;box-shadow:0 0 0 0 rgba(229,57,46,.6);animation:flash 0.8s ease-out infinite}
+  @keyframes flash{to{box-shadow:0 0 0 28px rgba(229,57,46,0)}}
+  @media (prefers-reduced-motion: reduce){ .alert-flash{animation:none} }
+  .alert-title{font-family:"Barlow Condensed",sans-serif;font-size:38px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:.95}
+  .alert-from{margin-top:8px;color:#d8dbe0;font-weight:600;line-height:1.45}
+  .alert-actions{display:grid;gap:10px;margin-top:18px}
+  .alert-answer{background:var(--green);color:#06130a;border:0}
+  .alert-ignore{background:#17181c;border:1.5px solid #4a4d55;color:#fff}
+
+  .contacts-empty{
+    border:1.5px dashed var(--line);border-radius:16px;padding:16px;background:var(--bg);
+  }
+  .feature-list{display:grid;gap:10px;margin-top:12px}
+  .feature{display:flex;gap:11px;align-items:flex-start}
+  .feature-ico{width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+  .feature p{margin:2px 0 0}
+  /* ---------- QUICK NAV ---------- */
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .quicknav a{
+    text-decoration:none;font-weight:800;font-size:14px;background:var(--bg-2);border:1px solid var(--line);
+    padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .quicknav a:active{transform:scale(.98)}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-block{margin-top:26px}
+  .section-intro{max-width:720px}
+  .section-intro p{margin:10px 0 0}
+
+  /* ---------- CONSOLA DE MONITOREO ---------- */
+  .console-shell{
+    margin-top:16px;background:#050506;border-radius:26px;padding:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,.28), inset 0 0 0 2px #26272b;
+  }
+  .console{background:#101114;color:#f4f5f6;border-radius:18px;overflow:hidden}
+  .console-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 16px;border-bottom:1px solid #2a2c31;background:#17181c;
+  }
+  .console-bar-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .win-dots{display:flex;gap:6px;flex:0 0 auto}
+  .win-dots span{width:11px;height:11px;border-radius:50%;background:#3a3d44}
+  .win-dots span:first-child{background:var(--red)}
+  .win-dots span:nth-child(2){background:var(--yellow)}
+  .win-dots span:nth-child(3){background:var(--green)}
+  .console-title{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#c9ccd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .live-badge{display:inline-flex;align-items:center;gap:7px;background:#2a1412;border:1px solid #6b241d;color:#ffb9b2;font-weight:800;font-size:12px;padding:6px 11px;border-radius:999px;letter-spacing:.06em}
+  .live-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(229,57,46,.18)}
+  .console-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #2a2c31}
+  @media (max-width:720px){ .console-stats{grid-template-columns:repeat(2,1fr)} }
+  .cstat{padding:14px 16px;border-right:1px solid #2a2c31}
+  .cstat:last-child{border-right:0}
+  @media (max-width:720px){ .cstat:nth-child(2){border-right:0} .cstat:nth-child(1),.cstat:nth-child(2){border-bottom:1px solid #2a2c31} }
+  .cstat-num{font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:800;line-height:1;color:#fff}
+  .cstat-num em{font-style:normal;color:var(--yellow)}
+  .cstat-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9aa0aa;margin-top:4px}
+  .console-body{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;min-height:340px}
+  @media (max-width:920px){ .console-body{grid-template-columns:minmax(0,1fr)} }
+  .console-side{padding:14px;border-right:1px solid #2a2c31}
+  .console-side.right{border-right:0;border-left:1px solid #2a2c31}
+  @media (max-width:920px){ .console-side{border-right:0;border-bottom:1px solid #2a2c31} .console-side.right{border-left:0;border-bottom:0} }
+  .console-side-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0aa;font-weight:800;margin-bottom:10px}
+  .c-channel{
+    width:100%;text-align:left;cursor:pointer;border:1.5px solid #2e3036;background:#1e2024;color:#fff;border-radius:13px;
+    padding:11px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:54px;
+  }
+  .c-channel.active{border-color:var(--yellow);background:#26241a;box-shadow:inset 0 0 0 1px var(--yellow)}
+  .c-channel .ch-main{flex:1;min-width:0}
+  .c-channel .ch-name{font-size:15px}
+  .c-channel .ch-meta{font-size:12px}
+  .c-count{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;background:#2b2d33;border-radius:999px;padding:4px 8px;flex:0 0 auto}
+  .c-channel.active .c-count{background:var(--yellow);color:#111}
+  .console-main{padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+  .console-floor{
+    border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#17301f;border:1px solid #245233;color:#d8ffe2;transition:all .2s;
+  }
+  .console-floor.tx{background:#3a3200;border-color:#7a6800;color:#fff3a6}
+  .console-log{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;overflow:hidden}
+  .console-log li{
+    background:#17181c;border:1px solid #2a2c31;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .console-log li.fresh{border-color:var(--yellow)}
+  .log-time{font-family:"JetBrains Mono",monospace;font-size:12px;color:#9aa0aa;flex:0 0 auto;padding-top:2px}
+  .log-who{font-weight:800;color:#fff}
+  .log-tag{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.05em;padding:3px 7px;border-radius:999px;background:#2b2d33;color:#c9ccd2;text-transform:uppercase}
+  .log-tag.alert{background:#6b241d;color:#ffd9d4}
+  .log-tag.despacho{background:var(--yellow);color:#111}
+  .member{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #232529}
+  .member:last-child{border-bottom:0}
+  .member-dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:0 0 auto}
+  .member-dot.idle{background:#6b7280}
+  .member-dot.talking{background:var(--yellow);box-shadow:0 0 0 5px rgba(255,212,0,.15)}
+  .member-name{font-weight:700;font-size:14px;line-height:1.2}
+  .member-role{font-size:12px;color:#9aa0aa}
+  .member-state{margin-left:auto;font-size:12px;font-weight:800;color:#9be7b1;white-space:nowrap}
+  .member-state.idle{color:#8b9099}
+  .console-actions{display:grid;gap:10px;margin-top:14px}
+  .console-ptt{
+    border:0;cursor:pointer;border-radius:14px;padding:15px 12px;min-height:58px;
+    background:var(--yellow);color:#111;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;
+    letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 0 #9a7d00;touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .console-ptt:active,.console-ptt.transmitting{transform:translateY(4px);box-shadow:0 2px 0 #9a7d00}
+  .console-alert-btn{
+    cursor:pointer;border-radius:14px;padding:12px;min-height:52px;border:1.5px solid #6b241d;background:#2a1412;color:#ffb9b2;font-weight:800;font-size:15px;width:100%;
+  }
+  .console-sim-btn{
+    cursor:pointer;border-radius:14px;padding:12px;min-height:52px;border:1.5px solid #2e3036;background:#1e2024;color:#fff;font-weight:800;font-size:15px;width:100%;
+  }
+  .console-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  @media (max-width:920px){ .console-feats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .console-feats{grid-template-columns:1fr} }
+  .console-feat{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .console-feat strong{display:block;font-size:16px}
+  .console-feat p{margin:5px 0 0}
+
+  /* ---------- SECTORES ---------- */
+  .sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media (max-width:920px){ .sectors{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .sectors{grid-template-columns:1fr} }
+  .sector{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:16px}
+  .sector-ico{font-size:26px;line-height:1}
+  .sector h3{margin-top:10px;font-size:21px}
+  .sector p{margin:6px 0 0}
+
+  /* ---------- PLANES ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;align-items:stretch}
+  @media (max-width:920px){ .plans{grid-template-columns:1fr} }
+  .plan{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .plan.featured{border:2px solid var(--yellow-2);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+  .plan.empresa{background:var(--black);color:#fff;border-color:#000}
+  .plan.empresa .muted{color:#a7adb8}
+  .plan.empresa .plan-list li{border-color:#2a2c31}
+  .plan-badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+  .plan.featured .plan-badge{background:var(--yellow);border-color:var(--yellow-2);color:#111}
+  .plan.empresa .plan-badge{background:#232428;border-color:#35373d;color:#fff}
+  .plan h3{font-size:26px;margin-top:12px}
+  .plan-price{margin-top:12px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .plan-price .amount{font-family:"Barlow Condensed",sans-serif;font-size:46px;font-weight:800;line-height:1}
+  .plan-price .per{font-weight:700;color:var(--muted)}
+  .plan.empresa .plan-price .per{color:#a7adb8}
+  .plan-desc{margin:10px 0 0}
+  .plan-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+  .plan-list li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;display:flex;gap:9px}
+  .plan-list li::before{content:"✓";font-weight:800;color:#8a6d00;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){ .plan-list li::before{color:var(--yellow)} }
+  .plan.empresa .plan-list li::before{color:var(--yellow)}
+  .plan-cta{margin-top:auto;padding-top:18px}
+  .plan-cta a{
+    display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:13px;padding:14px 16px;
+    font-weight:800;font-size:16px;min-height:52px;background:var(--black);color:#fff;text-align:center;
+  }
+  @media (prefers-color-scheme: dark){ .plan-cta a{background:var(--yellow);color:#111} }
+  .plan.featured .plan-cta a{background:var(--yellow);color:#111;box-shadow:0 6px 0 #b89600}
+  .plan.empresa .plan-cta a{background:var(--yellow);color:#111}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:translate(-50%, 20px);
+    background:#111;color:#fff;border:1px solid #333;padding:13px 16px;border-radius:14px;font-weight:700;font-size:15px;max-width:min(520px, calc(100vw - 28px));
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:22px;color:var(--muted);font-size:14px;line-height:1.55;text-align:center;padding:0 8px}
+  @media (max-width:520px){
+    .dl-left{gap:10px}
+    .dl-icon{width:44px;height:44px}
+    .dl-title{font-size:23px}
+    .dl-pill{margin-left:auto}
+    .brand-name{font-size:27px}
+    h1{font-size:36px}
+    .wrap{padding:12px 12px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ARRIBA DE TODO: DESCARGA APK -->
+  <section class="topbar" id="descargar" aria-label="Descargar Directo para Android">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z" fill="#111"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Directo</div>
+          <div class="brand-sub">Comunicación push-to-talk para equipos de trabajo</div>
+        </div>
+      </div>
+      <div class="badge-android"><span class="badge-dot"></span> Solo Android</div>
+    </div>
+
+    <p class="top-slogan">No es grabar y esperar.<br>Es <em>apretar</em> y que te escuchen <em>en el momento</em>.</p>
+    <p class="top-slogan-sub">El audio de WhatsApp se graba, se envía y a ver cuándo lo escuchan. En Directo mantienes el botón y <strong>tu equipo te escucha en vivo, al instante</strong> — como el radio de antes.</p>
+
+    <a class="download-btn" id="downloadBtn" href="https://github.com/Richybenco/directo/releases/download/v1.8/Directo-v1.8.apk" aria-describedby="dlNote" download>
+      <span class="dl-left">
+        <span class="dl-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span>
+          <span class="dl-title">Descargar APK<br>para Android</span>
+          <span class="dl-sub" style="display:block">Directo v1.8 · ~140 KB · Descarga directa</span>
+        </span>
+      </span>
+      <span class="dl-pill">v1.8 · Descargar</span>
+    </a>
+
+    <a class="wa-invite-btn" href="https://wa.me/?text=Te%20invito%20a%20Directo%20%F0%9F%93%BB%20%E2%80%94%20comunicaci%C3%B3n%20push-to-talk%20para%20equipos%20de%20trabajo.%20Abre%20la%20p%C3%A1gina%20oficial%2C%20ah%C3%AD%20descargas%20el%20APK%20para%20Android%20%28v1.8%2C%20~140%20KB%29%2C%20sigues%20los%20pasos%20de%20instalaci%C3%B3n%20y%20te%20registras%20con%20tu%20n%C3%BAmero%20para%20hablar%201%20a%201%20al%20instante%3A%20https%3A//richybenco.github.io/directo/" target="_blank" rel="noopener" aria-label="Invitar a Directo por WhatsApp">
+      <span class="wa-left">
+        <span class="wa-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </span>
+        <span>
+          <span class="wa-title">Invitar por WhatsApp</span>
+          <span class="wa-sub" style="display:block">Manda la invitación: quien la reciba llega a la página oficial, ahí descarga el APK y se registra con su número</span>
+        </span>
+      </span>
+      <span class="wa-pill">Enviar invitación →</span>
+    </a>
+    <p class="top-note" id="dlNote"><strong>Descarga real y lista:</strong> Directo <strong>v1.8</strong> (~140 KB) se descarga directo desde GitHub. Al terminar, sigue los pasos de <a href="#instalar" style="text-decoration:underline;font-weight:700">“Cómo instalar”</a> de aquí abajo. ¿Quieres invitar a alguien? Toca <strong>Invitar por WhatsApp</strong>: se abre WhatsApp con el mensaje y el enlace a la página oficial ya escritos — solo eliges el contacto o grupo y lo envías. Quien lo abre llega a esta página, descarga el APK desde aquí y sigue los pasos de instalación.</p>
+  </section>
+
+  <nav class="quicknav" aria-label="Secciones de Directo">
+    <a href="#invitar">💬 Invitar por WhatsApp</a>
+    <a href="#probar">🧪 Probar en Play Store</a>
+    <a href="#instalar">📲 Cómo instalar el APK</a>
+    <a href="#consola">🖥️ Consola de monitoreo</a>
+    <a href="#sectores">🏢 Para tu empresa</a>
+    <a href="#planes">💼 Planes por equipo</a>
+    <a href="#descargar">⬇️ Descargar APK</a>
+  </nav>
+
+  <!-- INVITAR POR WHATSAPP -->
+  <section class="card section-block" id="invitar" aria-label="Invitar a Directo por WhatsApp" style="margin-top:16px">
+    <h2 style="font-size:32px">Invita a tu equipo por WhatsApp</h2>
+    <p class="muted" style="margin:10px 0 0">Compartir Directo <strong>es</strong> invitar: mandas el enlace por WhatsApp y la persona llega a <strong>esta página oficial</strong>. Sin Play Store de por medio, sin buscar nada — aquí ve la marca, descarga el APK y sigue los pasos de instalación.</p>
+
+    <div class="invite-flow">
+      <div class="invite-step"><strong>1 · Abre la página</strong><p class="muted small">Tocas “Invitar por WhatsApp”, eliges un contacto o el grupo de tu equipo y envías. Quien lo recibe toca el enlace y llega a esta página oficial de Directo.</p></div>
+      <div class="invite-step"><strong>2 · Descarga el APK desde la página</strong><p class="muted small">Ya en la página, toca el botón amarillo “Descargar APK para Android” (v1.8, ~140 KB). La descarga sigue viniendo directo de GitHub, desde el botón de esta página.</p></div>
+      <div class="invite-step"><strong>3 · Instala y regístrate con tu número</strong><p class="muted small">Sigue los pasos de “Cómo instalar” de esta misma página, abre Directo y regístrate con tu número. En cuanto entras, ya pueden hablar 1 a 1.</p></div>
+    </div>
+
+    <div style="margin-top:16px">
+      <a class="wa-card-btn" href="https://wa.me/?text=Te%20invito%20a%20Directo%20%F0%9F%93%BB%20%E2%80%94%20comunicaci%C3%B3n%20push-to-talk%20para%20equipos%20de%20trabajo.%20Abre%20la%20p%C3%A1gina%20oficial%2C%20ah%C3%AD%20descargas%20el%20APK%20para%20Android%20%28v1.8%2C%20~140%20KB%29%2C%20sigues%20los%20pasos%20de%20instalaci%C3%B3n%20y%20te%20registras%20con%20tu%20n%C3%BAmero%20para%20hablar%201%20a%201%20al%20instante%3A%20https%3A//richybenco.github.io/directo/" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Enviar invitación por WhatsApp
+      </a>
+      <p class="muted small" style="margin:10px 0 0;text-align:center">El mensaje ya trae el enlace a la página oficial. Solo eliges el contacto o grupo y le das enviar — quien lo reciba descarga el APK desde esta página.</p>
+    </div>
+  </section>
+
+  <!-- PROBAR EN PLAY STORE -->
+  <section class="card section-block" id="probar" aria-label="Solicitar ser probador de Directo en Play Store" style="margin-top:16px">
+    <span class="play-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19c0 .8.9 1.3 1.6.9l15-9.5c.6-.4.6-1.4 0-1.8l-15-9.5C4.9 1.2 4 1.7 4 2.5Z"/></svg>
+      Prueba cerrada · Play Store
+    </span>
+    <h2 style="font-size:32px;margin-top:14px">¿Quieres probar Directo en Play Store?</h2>
+    <p class="muted" style="margin:10px 0 0">Deja tu <strong>correo de Google</strong> (el de tu cuenta de Play Store) y te agregamos como probador. Te avisamos a ese correo en cuanto puedas descargarla desde Play Store.</p>
+    <form class="phone-form" id="testerForm" novalidate>
+      <input id="testerEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@gmail.com" aria-label="Tu correo de Google" />
+      <button class="btn btn-yellow" type="submit" id="testerBtn">Quiero probar</button>
+    </form>
+    <div class="form-msg" id="testerMsg" role="status" aria-live="polite"></div>
+    <p class="muted small" style="margin:10px 0 0">¿Prefieres entrar ya? Descarga el APK con el botón amarillo de arriba — es la misma app.</p>
+  </section>
+
+  <!-- CÓMO INSTALAR EL APK -->
+  <section class="card section-block" id="instalar" aria-label="Instrucciones para instalar Directo en Android" style="margin-top:16px">
+    <h2 style="font-size:32px">Cómo instalar Directo en tu Android</h2>
+    <p class="muted" style="margin:10px 0 0">Como Directo se descarga <strong>desde esta página</strong> — todavía no está en Play Store —, Android te va a pedir <strong>una sola vez</strong> permiso para instalar apps fuera de la tienda. Es normal, toma unos 2 minutos y solo se hace la primera vez:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Descarga el APK</h3>
+          <p class="muted">Toca el <strong>botón amarillo de arriba</strong> (“Descargar APK para Android”) — o el enlace que te mandaron por WhatsApp. El archivo <span class="mono">Directo-v1.8.apk</span> (v1.8, ~140 KB) se guarda en tu carpeta de <strong>Descargas</strong>. La descarga viene directo de GitHub, la fuente oficial de Directo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Activa “instalar apps desconocidas”</h3>
+          <p class="muted">Abre el archivo descargado y Android mostrará un aviso tipo <em>“Por tu seguridad, tu teléfono no tiene permiso para instalar apps desconocidas desde esta fuente”</em>. Toca <strong>Ajustes / Configuración</strong> en ese mismo aviso y activa <strong>“Permitir desde esta fuente”</strong> (o “Autorizar descargas”). Ojo: el permiso se le da a la app desde donde abriste el archivo — <strong>Chrome, WhatsApp o Archivos</strong>, según por dónde te llegó. Luego regresa con la flecha ←.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Toca “Instalar”</h3>
+          <p class="muted">De vuelta en el archivo, toca <strong>Instalar</strong> y espera unos segundos. Si aparece un aviso de <strong>Play Protect</strong> diciendo que la app no fue verificada, toca <strong>“Más detalles” → “Instalar de todos modos”</strong>: es el aviso normal para cualquier app instalada fuera de Play Store.</p>
+        </div>
+      </div>
+      <div class="playprotect-alert" role="note" aria-label="Aviso sobre Google Play Protect">
+        <div class="pp-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <strong>Si Play Protect dice “Se bloqueó la app dañina”, no te preocupes</strong>
+          <p>Es un aviso normal para apps que aún no están en Play Store. Toca <strong>“Más detalles”</strong> y luego <strong>“Instalar de todas formas”</strong>. Directo es seguro: se descarga solo desde esta página oficial.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Abre Directo</h3>
+          <p class="muted">Al terminar, toca <strong>Abrir</strong>. Directo también queda en tu pantalla de aplicaciones con su ícono amarillo — desde ahí lo abres las siguientes veces, como cualquier app.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>Acepta los permisos que te pide</h3>
+          <p class="muted"><strong>Micrófono</strong>, para poder hablar. <strong>Notificaciones</strong>, para que te lleguen las alertas. Y si tu teléfono pregunta por la <strong>batería / actividad en segundo plano</strong>, elige “Sin restricción” o “Permitir siempre”: sin eso, las alertas podrían no sonar con la pantalla bloqueada.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <h3>Regístrate con tu número y a hablar</h3>
+          <p class="muted">Escribe tu <strong>número de teléfono</strong> — ese número es tu cuenta en Directo. En cuanto entres, verás quién de tus contactos ya lo tiene instalado, listo para hablarle 1 a 1 o en grupo.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">¿Dónde está ese permiso según tu marca?</h3>
+    <p class="muted small" style="margin:6px 0 0">Truco rápido que funciona en casi todos: abre <strong>Ajustes</strong> y en el buscador de arriba escribe <strong>“apps desconocidas”</strong> o <strong>“fuentes desconocidas”</strong>. Si prefieres ir por el menú:</p>
+    <div class="install-brands">
+      <div class="install-brand">
+        <strong>Android en general</strong>
+        <p class="muted small">Ajustes → Apps → Acceso especial a apps → <strong>Instalar apps desconocidas</strong> → elige Chrome, WhatsApp o Archivos → activa <strong>Permitir</strong>.</p>
+      </div>
+      <div class="install-brand">
+        <strong>Samsung</strong>
+        <p class="muted small">Ajustes → Seguridad y privacidad → Más ajustes de seguridad → <strong>Instalar aplicaciones desconocidas</strong> → elige la app desde donde abriste el APK → activa <strong>Permitir</strong>.</p>
+      </div>
+      <div class="install-brand">
+        <strong>Xiaomi / Redmi / POCO</strong>
+        <p class="muted small">Ajustes → Protección de la privacidad → Permisos especiales → <strong>Instalar aplicaciones desconocidas</strong> → elige la app → activa <strong>Permitir de esta fuente</strong>.</p>
+      </div>
+      <div class="install-brand">
+        <strong>Oppo / Realme</strong>
+        <p class="muted small">Ajustes → Contraseñas y seguridad (o Seguridad) → busca <strong>Instalar apps desde fuentes externas</strong> → elige la app desde donde abriste el APK → activa <strong>Permitir</strong>.</p>
+      </div>
+    </div>
+
+    <div class="install-tip"><strong>Si algo se atora:</strong> ¿no encuentras el archivo? Abre la app <strong>Archivos → Descargas</strong> y toca <span class="mono">Directo-v1.8.apk</span>. ¿Te llegó la invitación por WhatsApp? Ese enlace te trajo a esta página: descarga el APK con el botón amarillo de arriba y sigue desde el paso 2, dando el permiso a WhatsApp o a Chrome según desde dónde abras el archivo. Y por seguridad: instala Directo <strong>solo desde el enlace oficial de esta página</strong> (descarga de GitHub) — si alguien te manda otro archivo suelto con el mismo nombre, no lo instales. Cuando termines, si quieres, puedes regresar a Ajustes y apagar de nuevo el permiso de “apps desconocidas”.</div>
+  </section>
+
+  <div class="grid">
+    <!-- COLUMNA TEXTO -->
+    <div>
+      <section class="card">
+        <h1>Todo tu equipo,<br>a un botón<br>de distancia.</h1>
+        <p class="lead">Directo es la plataforma de comunicación <strong>push-to-talk</strong> para empresas y equipos de trabajo: mantienes presionado, hablas y <strong>todos escuchan al instante</strong>. Uno a la vez por canal, con el pitido clásico de radio al entrar y al salir — y la <strong>ALERTA prioritaria</strong> cuando algo no puede esperar. Sin comprar radios: corre en el Android que tu gente ya trae.</p>
+        <div class="hero-tags">
+          <span class="tag">🎙️ Botón PTT gigante</span>
+          <span class="tag">🔊 Pitido + alerta prioritaria</span>
+          <span class="tag">📱 Registro por teléfono</span>
+          <span class="tag">👥 Grupos de hasta 10 y equipos completos</span>
+          <span class="tag">🖥️ Consola de monitoreo</span>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Tu número es tu cuenta</h3>
+              <p class="muted">Registro <strong>solo con número de teléfono</strong> y código SMS. Sin usuarios repetidos ni nombres duplicados: un número, una persona.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Quién de tu agenda ya lo tiene</h3>
+              <p class="muted">Al entrar, Directo cruza tu agenda contra los números registrados — guardando solo el <em>hash</em> del número, nunca tu agenda en claro — y te marca quién ya está en Directo para hablarle directo.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Mantén y habla</h3>
+              <p class="muted">Eliges canal 1 a 1 o grupo, mantienes el botón, suena el pitido y transmites. Si alguien ya está hablando, te marca <strong>“Canal ocupado”</strong> y esperas tu turno. Así de simple, como el radio de antes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Registro por número de teléfono">
+        <h2>Regístrate con tu número</h2>
+        <p class="muted" style="margin:8px 0 0">Así se verá el registro en el APK. En esta página es solo la muestra visual: <strong>no se envía ningún SMS desde aquí</strong>.</p>
+        <form class="phone-form" id="phoneForm">
+          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+52 tu número a 10 dígitos" aria-label="Número de teléfono" />
+          <button class="btn btn-black" type="submit">Pedir código SMS →</button>
+        </form>
+        <div class="form-msg" id="formMsg" role="status"></div>
+
+        <div style="height:16px"></div>
+        <h3>Tu agenda en Directo</h3>
+        <div class="contacts-empty" style="margin-top:10px">
+          <strong>Aquí aparecerán tus contactos que ya usan Directo.</strong>
+          <p class="muted small" style="margin:6px 0 0">Todavía no hay lista que mostrar en la demo — en el APK, después de registrarte, verás con un punto verde a cada contacto de tu agenda que ya tenga la app, listo para hablarle 1 a 1 o meterlo a un grupo. A los que no la tengan, <a href="#invitar" style="font-weight:700;text-decoration:underline">los invitas por WhatsApp</a> con el enlace a esta página, para que descarguen el APK desde aquí.</p>
+        </div>
+      </section>
+
+      <section class="android-note" aria-label="Ventaja Android">
+        <h2>🤖 En Android sí se escucha aunque esté guardado</h2>
+        <p>En el APK real, Directo corre con un <strong>servicio en primer plano</strong>: aunque tengas la app en segundo plano o la pantalla bloqueada, la alerta suena y la voz entra, como un radio de verdad. Por eso Directo es <strong>solo Android</strong> — en iPhone eso no se puede hacer igual.</p>
+      </section>
+
+      <section class="card">
+        <h2>Pruébalo aquí mismo</h2>
+        <p class="muted" style="margin:8px 0 0">Esta web es la demo pública: ábrela desde cualquier teléfono (sí, también iPhone) para ver la pantalla de radio y escuchar los sonidos. Sube el volumen 🔊</p>
+        <div class="sound-row">
+          <button class="sound-btn" type="button" id="testBeepBtn">
+            <span class="sound-ico">🔔</span>
+            <span><strong>Probar pitido PTT</strong><br><span class="muted small">El “chirp” al presionar y al soltar</span></span>
+          </button>
+          <button class="sound-btn" type="button" id="testAlertBtn2">
+            <span class="sound-ico">🚨</span>
+            <span><strong>Probar ALERTA entrante</strong><br><span class="muted small">Pitido fuerte + vibración, como radio profesional</span></span>
+          </button>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature">
+            <div class="feature-ico">🟢</div>
+            <div><strong>Presencia en vivo</strong><p class="muted small">En línea / disponible en cada canal, para saber quién te puede escuchar antes de transmitir.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">👥</div>
+            <div><strong>Grupos gratis de hasta 10 personas</strong><p class="muted small">Ya hay grupos gratis de hasta 10 personas con piso compartido, alerta a todos e historial de últimos 5 mensajes.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">✋</div>
+            <div><strong>Control de piso</strong><p class="muted small">Un solo transmisor por canal. Sin encimarse, sin caos: el que agarra el canal, habla.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🔒</div>
+            <div><strong>Agenda privada</strong><p class="muted small">La comparación de contactos se hace con hashes de los números. Tu agenda no se sube en claro.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🎨</div>
+            <div><strong>Diseño minimalista, claro y oscuro</strong><p class="muted small">Interfaz limpia con menú inferior y modo claro y oscuro a elegir: todo a la vista, sin estorbos.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🎧</div>
+            <div><strong>Historial de últimos 5 mensajes</strong><p class="muted small">Cada conversación guarda sus últimos 5 mensajes de voz para escucharlos de nuevo; el más viejo se borra solo al llegar otro.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🔔</div>
+            <div><strong>Pitidos a elegir y volumen a tu gusto</strong><p class="muted small">Elige tu pitido y ajusta el volumen de alertas — al máximo por defecto —, cada usuario con su propio ajuste.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUMNA TELÉFONO -->
+    <div class="phone-col">
+      <div class="phone-shell">
+        <div class="phone" id="phone">
+          <div class="punch" aria-hidden="true"></div>
+          <div class="statusbar"><span id="clock">--:--</span><span>DIRECTO · 5G ▂▄▆</span><span>🔋</span></div>
+
+          <div class="screen-head">
+            <div class="screen-head-row">
+              <div class="user-chip">
+                <div class="avatar">TÚ</div>
+                <div style="min-width:0">
+                  <div class="user-name">Tu número · Tú</div>
+                  <div class="user-status">Disponible para hablar</div>
+                </div>
+              </div>
+              <button class="icon-btn" type="button" id="settingsBtn" aria-label="Ajustes de la demo">⚙️</button>
+            </div>
+          </div>
+
+          <div class="floor" id="floorBox" role="status" aria-live="polite">
+            <div>
+              <div class="floor-label">Control de piso</div>
+              <div class="floor-value" id="floorValue">Canal libre</div>
+            </div>
+            <div class="floor-light" id="floorLight"></div>
+          </div>
+
+          <div class="channels">
+            <div class="channels-title">Canales — toca para cambiar</div>
+            <button class="channel active" type="button" data-channel="Grupo · Todos">
+              <span class="ch-ico">👥</span>
+              <span class="ch-main"><span class="ch-name">Grupo · Todos</span><span class="ch-meta" style="display:block">Canal grupal de tu equipo</span></span>
+              <span class="ch-presence">● En línea</span>
+            </button>
+            <button class="channel" type="button" data-channel="Grupo · Ventas">
+              <span class="ch-ico">🚗</span>
+              <span class="ch-main"><span class="ch-name">Grupo · Ventas</span><span class="ch-meta" style="display:block">Grupo chico · hasta ~8</span></span>
+              <span class="ch-presence few">● Grupo</span>
+            </button>
+            <button class="channel" type="button" data-channel="Directo 1 a 1">
+              <span class="ch-ico">👤</span>
+              <span class="ch-main"><span class="ch-name">Directo 1 a 1</span><span class="ch-meta" style="display:block">Contacto de tu agenda</span></span>
+              <span class="ch-presence few">1 a 1</span>
+            </button>
+          </div>
+
+          <div class="tx-log" aria-live="polite">
+            <div class="tx-log-label">Última transmisión</div>
+            <div class="tx-log-text" id="txLog">Nadie ha transmitido. Mantén el botón amarillo y prueba el pitido.</div>
+            <div class="wave" id="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="ptt-zone">
+            <div class="ptt-hint" id="pttHint">Estás en: <strong id="currentChannel" style="color:#fff">Grupo · Todos</strong></div>
+            <div class="ptt-wrap">
+              <div class="ptt-ring" id="pttRing"></div>
+              <button class="ptt" id="pttBtn" type="button" aria-label="Mantén presionado para hablar">
+                <span class="ptt-mic" aria-hidden="true">🎙️</span>
+                <span class="ptt-text">Hablar</span>
+                <span class="ptt-sub">MANTÉN PRESIONADO</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-actions">
+            <button class="demo-btn alert" type="button" id="simulateAlertBtn">🚨 Simular alerta entrante</button>
+            <button class="demo-btn" type="button" id="busyToggleBtn" aria-pressed="false">✋ Simular canal ocupado: OFF</button>
+          </div>
+
+          <!-- ALERTA ENTRANTE -->
+          <div class="alert-overlay" id="alertOverlay" role="alertdialog" aria-label="Alerta entrante">
+            <div class="alert-card">
+              <div class="alert-flash">📢</div>
+              <div class="alert-title">¡Alerta!</div>
+              <p class="alert-from">Alguien de tu canal <strong id="alertChannel">Grupo · Todos</strong><br>te está llamando por Directo.</p>
+              <div class="alert-actions">
+                <button class="btn alert-answer" type="button" id="alertAnswerBtn" style="min-height:54px;font-size:17px">Contestar y escuchar</button>
+                <button class="btn alert-ignore" type="button" id="alertIgnoreBtn" style="min-height:54px">Ignorar</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="muted small" style="text-align:center;margin:12px 8px 0">Demo en el navegador: aquí el sonido sale al tocar los botones. En el APK real, la voz viaja en vivo por el canal y la alerta llega aunque el teléfono esté bloqueado.</p>
+    </div>
+  </div>
+
+  <!-- CONSOLA DE MONITOREO -->
+  <section class="section-block" id="consola" aria-label="Consola de monitoreo Directo">
+    <div class="section-intro">
+      <h2 style="font-size:36px">Consola de monitoreo y despacho</h2>
+      <p class="muted">El centro de control de tu operación, desde la PC: el despachador ve <strong>todos los canales y equipos en vivo</strong>, escucha y habla a cualquier canal sin soltar el teléfono, manda alertas prioritarias y queda registro de cada transmisión. Así se ve la consola plena del plan Empresarial — esta es la vista de demostración, con datos de ejemplo:</p>
+    </div>
+
+    <div class="console-shell">
+      <div class="console">
+        <div class="console-bar">
+          <div class="console-bar-left">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="console-title">consola.directo — Panel del despachador</div>
+          </div>
+          <span class="live-badge">EN VIVO</span>
+        </div>
+
+        <div class="console-stats" aria-label="Resumen de la operación (datos de ejemplo)">
+          <div class="cstat"><div class="cstat-num" id="statOnline">24</div><div class="cstat-label">Equipos en línea</div></div>
+          <div class="cstat"><div class="cstat-num">6</div><div class="cstat-label">Canales activos</div></div>
+          <div class="cstat"><div class="cstat-num" id="statTx">128</div><div class="cstat-label">Transmisiones hoy</div></div>
+          <div class="cstat"><div class="cstat-num"><em id="statAlerts">3</em></div><div class="cstat-label">Alertas del turno</div></div>
+        </div>
+
+        <div class="console-body">
+          <aside class="console-side" aria-label="Canales de la empresa">
+            <div class="console-side-title">Canales de la empresa</div>
+            <button class="c-channel active" type="button" data-cchannel="Operación General">
+              <span class="ch-main"><span class="ch-name">Operación General</span><span class="ch-meta" style="display:block">Toda la operación</span></span>
+              <span class="c-count">12</span>
+            </button>
+            <button class="c-channel" type="button" data-cchannel="Flotilla y Reparto">
+              <span class="ch-main"><span class="ch-name">Flotilla y Reparto</span><span class="ch-meta" style="display:block">Unidades en ruta</span></span>
+              <span class="c-count">8</span>
+            </button>
+            <button class="c-channel" type="button" data-cchannel="Seguridad y Accesos">
+              <span class="ch-main"><span class="ch-name">Seguridad y Accesos</span><span class="ch-meta" style="display:block">Rondines y accesos</span></span>
+              <span class="c-count">4</span>
+            </button>
+            <button class="c-channel" type="button" data-cchannel="Ventas · Sucursal">
+              <span class="ch-main"><span class="ch-name">Ventas · Sucursal</span><span class="ch-meta" style="display:block">Piso de ventas</span></span>
+              <span class="c-count">6</span>
+            </button>
+          </aside>
+
+          <div class="console-main">
+            <div class="console-floor" id="consoleFloor" role="status" aria-live="polite">
+              <div>
+                <div class="floor-label">Estás monitoreando</div>
+                <div class="floor-value" id="consoleFloorValue">Operación General · Canal libre</div>
+              </div>
+              <div class="floor-light" id="consoleFloorLight"></div>
+            </div>
+            <ul class="console-log" id="consoleLog" aria-live="polite" aria-label="Registro de transmisiones en vivo"></ul>
+          </div>
+
+          <aside class="console-side right" aria-label="Equipo en el canal y acciones del despachador">
+            <div class="console-side-title">Equipo en el canal</div>
+            <div id="consoleMembers"></div>
+            <div class="console-actions">
+              <button class="console-ptt" id="consolePtt" type="button" aria-label="Mantén presionado para hablar al canal desde la consola">🎙️ Mantén para hablar</button>
+              <button class="console-alert-btn" type="button" id="consoleAlertBtn">🚨 Enviar alerta al canal</button>
+              <button class="console-sim-btn" type="button" id="consoleSimBtn">▶ Simular transmisión entrante</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="console-feats">
+      <div class="console-feat"><strong>👁️ Monitoreo en vivo</strong><p class="muted small">Presencia y actividad de cada canal y cada equipo, en tiempo real, sin pedir reportes por WhatsApp.</p></div>
+      <div class="console-feat"><strong>🎙️ Despacho desde la PC</strong><p class="muted small">El despachador habla y escucha cualquier canal desde la computadora, con el mismo control de piso.</p></div>
+      <div class="console-feat"><strong>🚨 Alerta prioritaria y SOS</strong><p class="muted small">Un botón para que la alerta suene en todo el canal aunque los teléfonos estén guardados o bloqueados.</p></div>
+      <div class="console-feat"><strong>🧾 Historial y control</strong><p class="muted small">Registro de transmisiones por canal y por equipo, altas y bajas de usuarios, roles y permisos por canal.</p></div>
+    </div>
+  </section>
+
+  <!-- PARA TODO TIPO DE EMPRESA -->
+  <section class="section-block" id="sectores" aria-label="Directo para todo tipo de empresa">
+    <div class="section-intro">
+      <h2 style="font-size:36px">Para todo tipo de empresa</h2>
+      <p class="muted">Donde hoy el equipo se coordina con audios de WhatsApp que se pierden entre mensajes, Directo pone un canal de voz instantáneo por área. La estructura es la misma para una cuadrilla de 5 o una operación de cientos:</p>
+    </div>
+    <div class="sectors">
+      <div class="sector"><div class="sector-ico">🚚</div><h3>Logística y flotillas</h3><p class="muted small">Despacho en ruta, entregas, incidencias y recolecciones: un canal por zona y la consola viendo todo.</p></div>
+      <div class="sector"><div class="sector-ico">🛡️</div><h3>Seguridad privada</h3><p class="muted small">Rondines, accesos y relevos con alerta prioritaria y registro de cada reporte de voz.</p></div>
+      <div class="sector"><div class="sector-ico">🏗️</div><h3>Construcción y obra</h3><p class="muted small">Cuadrillas, maquinaria y materiales coordinados sin gritos ni llamadas perdidas entre pisos.</p></div>
+      <div class="sector"><div class="sector-ico">🚗</div><h3>Ventas y agencias</h3><p class="muted small">Piso de ventas, taller y refacciones en un canal: precios, disponibilidad y entregas al momento.</p></div>
+      <div class="sector"><div class="sector-ico">🎪</div><h3>Eventos y producción</h3><p class="muted small">Montaje, audio, escenario y staff sincronizados el día del evento, sin rentar radios por jornada.</p></div>
+      <div class="sector"><div class="sector-ico">🏨</div><h3>Hotelería y servicios</h3><p class="muted small">Recepción, limpieza, mantenimiento y cocina: cada área en su canal y la gerencia monitoreando.</p></div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="section-block" id="planes" aria-label="Planes de Directo por equipo">
+    <div class="section-intro">
+      <h2 style="font-size:36px">Planes para cada tamaño de equipo</h2>
+      <p class="muted">Empieza con tu grupo chico sin pagar nada. Cuando la operación crece, pasas a pago mensual por equipo — y los que necesitan control total suman la <strong>consola plena de monitoreo</strong>.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <span class="plan-badge">Grupos pequeños</span>
+        <h3>Esencial</h3>
+        <div class="plan-price"><span class="amount">$0</span><span class="per">gratis</span></div>
+        <p class="plan-desc muted">Para cuadrillas y equipos chicos que quieren dejar los audios perdidos de WhatsApp.</p>
+        <ul class="plan-list">
+          <li>Grupos de hasta 10 personas</li>
+          <li>Canales 1 a 1 ilimitados</li>
+          <li>Botón PTT con pitido de radio y control de piso</li>
+          <li>Alerta prioritaria dentro del grupo</li>
+          <li>Presencia en vivo: quién está disponible</li>
+          <li>Registro con número de teléfono y contactos de tu agenda</li>
+        </ul>
+        <div class="plan-cta"><a href="#descargar">Empezar con el APK</a></div>
+      </article>
+
+      <article class="plan featured">
+        <span class="plan-badge">Pago mensual por equipo</span>
+        <h3>Equipos</h3>
+        <div class="plan-price"><span class="amount">$59</span><span class="per">MXN por usuario / mes</span></div>
+        <p class="plan-desc muted">Para empresas con <strong>grupos grandes y varias áreas</strong>: cada quien en sus canales, un administrador al mando.</p>
+        <ul class="plan-list">
+          <li>Grupos grandes y canales ilimitados por área o sucursal</li>
+          <li>Administrador: crea canales, da altas y bajas</li>
+          <li>Alerta prioritaria y botón SOS por canal</li>
+          <li>Historial de transmisiones del equipo</li>
+          <li>Prioridad de conexión y soporte para el equipo</li>
+        </ul>
+        <div class="plan-cta"><a href="#descargar">Armar mi equipo</a></div>
+      </article>
+
+      <article class="plan empresa">
+        <span class="plan-badge">Consola plena</span>
+        <h3>Empresarial</h3>
+        <div class="plan-price"><span class="per">desde</span><span class="amount">$1,490</span><span class="per">MXN/mes por equipo</span></div>
+        <p class="plan-desc">Operaciones completas con <strong>centro de monitoreo</strong>: varias sucursales, despachadores y control total.</p>
+        <ul class="plan-list">
+          <li>Todo lo del plan Equipos</li>
+          <li>Consola de despacho incluida</li>
+          <li>15 usuarios incluidos</li>
+          <li>Usuario extra $99 MXN/mes</li>
+          <li>Grupos sin límite práctico</li>
+          <li>Soporte directo</li>
+        </ul>
+        <p class="muted small" style="margin:12px 0 0">Equipos más grandes: cotización</p>
+        <div class="plan-cta"><a href="#consola">Ver la consola</a></div>
+      </article>
+    </div>
+    <p class="muted small" style="margin-top:12px">Precios de lanzamiento en pesos mexicanos. El plan Esencial se queda gratis para grupos de hasta 10; el cobro entra cuando tu operación crece y depende de sus canales.</p>
+  </section>
+
+  <footer>
+    Directo — comunicación push-to-talk para equipos y empresas. Grupos de hasta 10 gratis, equipos grandes con pago mensual por usuario y consola plena de monitoreo para operaciones completas.<br>
+    Descarga oficial: Directo v1.8 para Android desde el botón amarillo de arriba, o pide que te manden la invitación por WhatsApp con el enlace de descarga.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+  }
+
+  // Reloj de la barra de estado (hora local del visitante)
+  function tickClock(){
+    var el = document.getElementById('clock');
+    try{
+      el.textContent = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false});
+    }catch(e){ el.textContent = ''; }
+  }
+  tickClock(); setInterval(tickClock, 20000);
+
+  // ---------- AUDIO (Web Audio, sin archivos) ----------
+  var ctx = null;
+  function ensureAudio(){
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+    }
+    if(ctx.state === 'suspended'){ ctx.resume(); }
+    return ctx;
+  }
+  function tone(freq, startIn, dur, type, vol){
+    var ac = ensureAudio(); if(!ac) return;
+    var t0 = ac.currentTime + (startIn||0);
+    var osc = ac.createOscillator();
+    var gain = ac.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol||0.22, t0+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(t0); osc.stop(t0+dur+0.05);
+  }
+  // Pitido clásico al presionar: chirp doble ascendente
+  function beepStart(){
+    tone(1318, 0, 0.09, 'sine', 0.28);
+    tone(1760, 0.10, 0.13, 'sine', 0.28);
+  }
+  // Pitido al soltar: tono corto descendente
+  function beepEnd(){
+    tone(1174, 0, 0.08, 'sine', 0.24);
+    tone(880, 0.09, 0.14, 'sine', 0.24);
+  }
+  // Canal ocupado: buzz grave
+  function beepBusy(){
+    tone(220, 0, 0.22, 'square', 0.16);
+    tone(196, 0.26, 0.22, 'square', 0.16);
+  }
+  // ALERTA prioritaria Directo: pitidos fuertes repetidos
+  function beepAlert(){
+    for(var i=0;i<3;i++){
+      var base = i*0.52;
+      tone(2093, base, 0.16, 'square', 0.20);
+      tone(2093, base+0.24, 0.16, 'square', 0.20);
+    }
+  }
+  function vibrate(pattern){
+    if(navigator.vibrate){ try{ navigator.vibrate(pattern); }catch(e){} }
+  }
+
+  // ---------- ESTADO ----------
+  var floorBox = document.getElementById('floorBox');
+  var floorValue = document.getElementById('floorValue');
+  var txLog = document.getElementById('txLog');
+  var wave = document.getElementById('wave');
+  var pttBtn = document.getElementById('pttBtn');
+  var pttRing = document.getElementById('pttRing');
+  var currentChannelEl = document.getElementById('currentChannel');
+  var currentChannel = 'Grupo · Todos';
+  var busySimulated = false;
+  var transmitting = false;
+  var txStartedAt = 0;
+
+  function setFloor(mode, text){
+    floorBox.classList.remove('busy','tx');
+    if(mode) floorBox.classList.add(mode);
+    floorValue.textContent = text;
+  }
+
+  // Canales
+  var channelBtns = document.querySelectorAll('.channel');
+  channelBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      channelBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentChannel = btn.getAttribute('data-channel');
+      currentChannelEl.textContent = currentChannel;
+      document.getElementById('alertChannel').textContent = currentChannel;
+      ensureAudio(); tone(1568, 0, 0.07, 'sine', 0.15);
+      txLog.textContent = 'Cambiaste a: ' + currentChannel + '. Canal libre, listo para transmitir.';
+      if(!busySimulated && !transmitting) setFloor('', 'Canal libre');
+    });
+  });
+
+  // Canal ocupado (simulación)
+  var busyBtn = document.getElementById('busyToggleBtn');
+  busyBtn.addEventListener('click', function(){
+    busySimulated = !busySimulated;
+    busyBtn.textContent = busySimulated ? '✋ Simular canal ocupado: ON' : '✋ Simular canal ocupado: OFF';
+    busyBtn.setAttribute('aria-pressed', busySimulated ? 'true' : 'false');
+    if(busySimulated && !transmitting){
+      setFloor('busy','Canal ocupado');
+      txLog.textContent = 'Alguien más está transmitiendo en ' + currentChannel + '. Así se ve el control de piso: hasta que suelte, nadie más puede hablar.';
+    } else if(!transmitting){
+      setFloor('','Canal libre');
+      txLog.textContent = 'El canal quedó libre. Ya puedes transmitir.';
+    }
+  });
+
+  // ---------- PTT ----------
+  function startTx(e){
+    if(e) e.preventDefault();
+    if(transmitting) return;
+    ensureAudio();
+    if(busySimulated){
+      beepBusy(); vibrate([80,60,80]);
+      setFloor('busy','Canal ocupado');
+      txLog.textContent = '⛔ Canal ocupado — alguien ya está hablando en ' + currentChannel + '. Suelta y espera a que termine.';
+      showToast('Canal ocupado: espera a que suelten el piso.');
+      return;
+    }
+    transmitting = true;
+    txStartedAt = Date.now();
+    beepStart(); vibrate(35);
+    pttBtn.classList.add('transmitting');
+    pttRing.classList.add('pulse');
+    wave.classList.add('on');
+    setFloor('tx','Transmitiendo…');
+    txLog.textContent = '🔴 Estás al aire en ' + currentChannel + '… (demo: aquí no se graba ni se envía tu voz)';
+  }
+  function endTx(){
+    if(!transmitting) return;
+    transmitting = false;
+    beepEnd(); vibrate(20);
+    pttBtn.classList.remove('transmitting');
+    pttRing.classList.remove('pulse');
+    wave.classList.remove('on');
+    var secs = Math.max(1, Math.round((Date.now()-txStartedAt)/1000));
+    setFloor('','Canal libre');
+    txLog.textContent = '✅ Transmisión terminada (' + secs + 's) en ' + currentChannel + '. El piso quedó libre para el que sigue.';
+  }
+  pttBtn.addEventListener('pointerdown', startTx);
+  pttBtn.addEventListener('pointerup', endTx);
+  pttBtn.addEventListener('pointerleave', endTx);
+  pttBtn.addEventListener('pointercancel', endTx);
+  pttBtn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  // Teclado: mantener Espacio = PTT (accesibilidad en escritorio)
+  document.addEventListener('keydown', function(e){
+    if(e.code === 'Space' && document.activeElement === pttBtn){ startTx(e); }
+  });
+  document.addEventListener('keyup', function(e){
+    if(e.code === 'Space'){ endTx(); }
+  });
+
+  // ---------- ALERTA ENTRANTE ----------
+  var overlay = document.getElementById('alertOverlay');
+  var phone = document.getElementById('phone');
+  var alertTimer = null;
+  function fireAlert(){
+    ensureAudio();
+    overlay.classList.add('show');
+    phone.classList.add('alerting');
+    overlay.parentElement.classList.add('shaking');
+    overlay.classList.add('shaking');
+    beepAlert(); vibrate([220,110,220,110,420]);
+    // Repite el pitido mientras la alerta siga abierta (máx. 2 rondas extra)
+    var rounds = 0;
+    clearInterval(alertTimer);
+    alertTimer = setInterval(function(){
+      rounds++;
+      if(rounds >= 2 || !overlay.classList.contains('show')){ clearInterval(alertTimer); return; }
+      beepAlert(); vibrate([220,110,220]);
+    }, 1700);
+  }
+  function closeAlert(msg){
+    overlay.classList.remove('show','shaking');
+    clearInterval(alertTimer);
+    if(navigator.vibrate){ try{ navigator.vibrate(0); }catch(e){} }
+    if(msg) showToast(msg);
+  }
+  document.getElementById('simulateAlertBtn').addEventListener('click', fireAlert);
+  document.getElementById('testAlertBtn2').addEventListener('click', function(){
+    fireAlert();
+    document.getElementById('phone').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.getElementById('alertAnswerBtn').addEventListener('click', function(){
+    closeAlert('Contestaste la alerta. En el APK aquí entraría la voz en vivo del canal.');
+    txLog.textContent = '📢 Contestaste una ALERTA en ' + currentChannel + '. En el APK real, desde aquí escucharías la transmisión en vivo.';
+  });
+  document.getElementById('alertIgnoreBtn').addEventListener('click', function(){
+    closeAlert('Alerta ignorada.');
+  });
+
+  // Probar pitido suelto
+  document.getElementById('testBeepBtn').addEventListener('click', function(){
+    ensureAudio(); beepStart();
+    setTimeout(beepEnd, 650);
+    showToast('Así suena: chirp al presionar… y pitido al soltar.');
+  });
+
+  // Descarga APK: el botón es un enlace real a GitHub (v1.8). Solo avisamos que inició.
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    showToast('Descargando Directo v1.8… al terminar, ábrelo y sigue los pasos de “Cómo instalar”. 📲');
+  });
+
+  // Ajustes (demo)
+  document.getElementById('settingsBtn').addEventListener('click', function(){
+    showToast('Demo: en el APK aquí irían volumen de alerta, tono y tu número.');
+  });
+
+  // ---------- CONSOLA DE MONITOREO (demo con datos de ejemplo) ----------
+  var consoleLog = document.getElementById('consoleLog');
+  var consoleMembers = document.getElementById('consoleMembers');
+  var consoleFloorBox = document.getElementById('consoleFloor');
+  var consoleFloorValue = document.getElementById('consoleFloorValue');
+  var consoleFloorLight = document.getElementById('consoleFloorLight');
+  var consoleChannel = 'Operación General';
+  var consoleTxCount = 128;
+  var consoleAlertCount = 3;
+  var consoleBusy = false;
+
+  var memberSets = {
+    'Operación General': [
+      ['Despacho · Base', 'Despachador', 'En línea'],
+      ['Supervisor de turno', 'Supervisión', 'En línea'],
+      ['Unidad 03', 'Reparto', 'En línea'],
+      ['Unidad 07', 'Reparto', 'En línea'],
+      ['Almacén', 'Bodega', 'En línea'],
+      ['Unidad 11', 'Reparto', 'Inactivo']
+    ],
+    'Flotilla y Reparto': [
+      ['Despacho · Base', 'Despachador', 'En línea'],
+      ['Unidad 03', 'Ruta norte', 'En línea'],
+      ['Unidad 07', 'Ruta centro', 'En línea'],
+      ['Unidad 09', 'Ruta sur', 'En línea'],
+      ['Unidad 11', 'Ruta norte', 'Inactivo']
+    ],
+    'Seguridad y Accesos': [
+      ['Central de seguridad', 'Despachador', 'En línea'],
+      ['Acceso principal', 'Elemento', 'En línea'],
+      ['Rondín · Planta', 'Elemento', 'En línea'],
+      ['Estacionamiento', 'Elemento', 'Inactivo']
+    ],
+    'Ventas · Sucursal': [
+      ['Gerencia de ventas', 'Gerencia', 'En línea'],
+      ['Piso de ventas', 'Asesores', 'En línea'],
+      ['Taller', 'Servicio', 'En línea'],
+      ['Refacciones', 'Mostrador', 'En línea'],
+      ['Entregas', 'Patios', 'Inactivo']
+    ]
+  };
+  var simFeed = [
+    ['Unidad 03', 'Flotilla y Reparto', 'Entrando a ruta norte, primera entrega en 15 minutos.'],
+    ['Supervisor de turno', 'Operación General', 'Recibido. Almacén confirma que ya salió la segunda carga.'],
+    ['Acceso principal', 'Seguridad y Accesos', 'Rondín de planta completo, sin novedad.'],
+    ['Taller', 'Ventas · Sucursal', 'Unidad en rampa 2 lista para entrega al cliente.'],
+    ['Unidad 07', 'Flotilla y Reparto', 'Tráfico pesado en la avenida principal, me desvío por la lateral.'],
+    ['Almacén', 'Operación General', 'Pedido de refacciones separado y listo para recolección.'],
+    ['Gerencia de ventas', 'Ventas · Sucursal', 'Equipo, en 10 minutos junta rápida en el piso de ventas.'],
+    ['Rondín · Planta', 'Seguridad y Accesos', 'Iniciando recorrido por estacionamiento y bodega.']
+  ];
+  var simIdx = 0;
+
+  function nowTime(){
+    try{ return new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false}); }
+    catch(e){ return ''; }
+  }
+  function renderMembers(){
+    var list = memberSets[consoleChannel] || [];
+    consoleMembers.innerHTML = '';
+    list.forEach(function(m){
+      var idle = m[2] === 'Inactivo';
+      var row = document.createElement('div');
+      row.className = 'member';
+      row.innerHTML = '<span class="member-dot' + (idle ? ' idle' : '') + '"></span>' +
+        '<span><span class="member-name">' + m[0] + '</span><br><span class="member-role">' + m[1] + '</span></span>' +
+        '<span class="member-state' + (idle ? ' idle' : '') + '">' + m[2] + '</span>';
+      consoleMembers.appendChild(row);
+    });
+  }
+  function addConsoleLog(who, channel, text, tag, fresh){
+    if(!consoleLog) return;
+    var li = document.createElement('li');
+    if(fresh) li.className = 'fresh';
+    var tagHtml = tag ? '<span class="log-tag ' + tag.cls + '">' + tag.txt + '</span>' : '';
+    li.innerHTML = '<span class="log-time">' + nowTime() + '</span><span><span class="log-who">' + who + '</span> · ' + channel + '<br>' + text + '</span>' + tagHtml;
+    consoleLog.insertBefore(li, consoleLog.firstChild);
+    while(consoleLog.children.length > 5){ consoleLog.removeChild(consoleLog.lastChild); }
+    consoleTxCount++;
+    var st = document.getElementById('statTx'); if(st) st.textContent = consoleTxCount;
+  }
+  function setConsoleFloor(tx, text){
+    consoleFloorBox.classList.remove('tx');
+    consoleFloorLight.style.background = '';
+    consoleFloorLight.style.boxShadow = '';
+    if(tx){
+      consoleFloorBox.classList.add('tx');
+      consoleFloorLight.style.background = 'var(--yellow)';
+    }
+    consoleFloorValue.textContent = text;
+  }
+
+  var cChannelBtns = document.querySelectorAll('.c-channel');
+  cChannelBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cChannelBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      consoleChannel = btn.getAttribute('data-cchannel');
+      renderMembers();
+      if(!consoleBusy) setConsoleFloor(false, consoleChannel + ' · Canal libre');
+      ensureAudio(); tone(1568, 0, 0.07, 'sine', 0.15);
+      addConsoleLog('Consola', consoleChannel, 'El despachador cambió el monitoreo a este canal.', null, false);
+    });
+  });
+  renderMembers();
+  addConsoleLog('Unidad 03', 'Flotilla y Reparto', 'Entrando a ruta norte, primera entrega en 15 minutos.', null, false);
+  addConsoleLog('Supervisor de turno', 'Operación General', 'Recibido. Almacén confirma que ya salió la segunda carga.', null, false);
+  addConsoleLog('Acceso principal', 'Seguridad y Accesos', 'Rondín de planta completo, sin novedad.', null, false);
+
+  // Transmisión entrante simulada
+  function simIncoming(){
+    var item = simFeed[simIdx % simFeed.length]; simIdx++;
+    ensureAudio(); tone(1318, 0, 0.08, 'sine', 0.18); tone(1760, 0.09, 0.1, 'sine', 0.18);
+    setConsoleFloor(true, item[1] + ' · Transmitiendo: ' + item[0]);
+    addConsoleLog(item[0], item[1], item[2], null, true);
+    setTimeout(function(){
+      if(!consoleBusy) setConsoleFloor(false, consoleChannel + ' · Canal libre');
+      var fresh = consoleLog.querySelector('li.fresh');
+      if(fresh) fresh.classList.remove('fresh');
+    }, 2600);
+  }
+  document.getElementById('consoleSimBtn').addEventListener('click', simIncoming);
+  setInterval(function(){
+    if(document.hidden) return;
+    simIncoming();
+  }, 14000);
+
+  // PTT del despachador desde la consola
+  var consolePtt = document.getElementById('consolePtt');
+  function consoleStartTx(e){
+    if(e) e.preventDefault();
+    if(consoleBusy) return;
+    consoleBusy = true;
+    ensureAudio(); beepStart(); vibrate(30);
+    consolePtt.classList.add('transmitting');
+    setConsoleFloor(true, consoleChannel + ' · Despachador transmitiendo…');
+  }
+  function consoleEndTx(){
+    if(!consoleBusy) return;
+    consoleBusy = false;
+    beepEnd();
+    consolePtt.classList.remove('transmitting');
+    setConsoleFloor(false, consoleChannel + ' · Canal libre');
+    addConsoleLog('Despacho · Base', consoleChannel, 'Transmisión del despachador desde la consola (demo: aquí no se envía voz real).', {cls:'despacho', txt:'Despacho'}, true);
+    var fresh = consoleLog.querySelector('li.fresh');
+    setTimeout(function(){ if(fresh) fresh.classList.remove('fresh'); }, 2600);
+  }
+  consolePtt.addEventListener('pointerdown', consoleStartTx);
+  consolePtt.addEventListener('pointerup', consoleEndTx);
+  consolePtt.addEventListener('pointerleave', consoleEndTx);
+  consolePtt.addEventListener('pointercancel', consoleEndTx);
+  consolePtt.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  // Alerta del despachador al canal
+  document.getElementById('consoleAlertBtn').addEventListener('click', function(){
+    ensureAudio(); beepAlert(); vibrate([220,110,220]);
+    consoleAlertCount++;
+    var sa = document.getElementById('statAlerts'); if(sa) sa.textContent = consoleAlertCount;
+    addConsoleLog('Despacho · Base', consoleChannel, 'ALERTA prioritaria enviada a todo el canal desde la consola.', {cls:'alert', txt:'Alerta'}, true);
+    showToast('Alerta enviada al canal ' + consoleChannel + ' (demo).');
+  });
+
+  // Formulario de registro (solo muestra visual)
+  document.getElementById('phoneForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('phoneInput');
+    var msg = document.getElementById('formMsg');
+    var val = (input.value||'').replace(/\D/g,'');
+    msg.classList.add('show');
+    if(val.length < 10){
+      msg.innerHTML = 'Escribe tu número completo (10 dígitos, con lada). En el APK, con eso te llega el <strong>código SMS</strong> y ese número queda como tu cuenta única en Directo.';
+    } else {
+      msg.innerHTML = '👍 Así de fácil sería: te llegaría un <strong>SMS con tu código</strong> a ese número y listo, ya estás dentro. <strong>En esta demo no se envió ningún SMS</strong> — el registro real se activa en el APK con Firebase.';
+    }
+  });
+
+  // ---------- SOLICITUD DE PROBADOR (Play Store) ----------
+  // Guarda la solicitud en Firestore (proyecto directo-6f2bc, colección
+  // "solicitudes") con sesión anónima, la misma ruta que usa la app Android.
+  var testerForm = document.getElementById('testerForm');
+  if(testerForm){
+    var FB_API_KEY = 'AIzaSyDmL2y2J2Kef0kS8nxRpXAG6FQu8b5T-D8';
+    var testerBusy = false;
+    function testerSay(kind, html){
+      var msg = document.getElementById('testerMsg');
+      msg.className = 'form-msg show' + (kind ? ' ' + kind : '');
+      msg.innerHTML = html;
+    }
+    function fetchTimeout(url, opts, ms){
+      if(window.AbortController){
+        var ctrl = new AbortController();
+        opts = opts || {}; opts.signal = ctrl.signal;
+        var t = setTimeout(function(){ ctrl.abort(); }, ms);
+        return fetch(url, opts).then(
+          function(r){ clearTimeout(t); return r; },
+          function(e){ clearTimeout(t); throw e; }
+        );
+      }
+      return fetch(url, opts);
+    }
+    testerForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(testerBusy) return;
+      var input = document.getElementById('testerEmail');
+      var btn = document.getElementById('testerBtn');
+      var correo = (input.value || '').trim().toLowerCase();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)){
+        testerSay('err', 'Revisa tu correo: debe verse como <strong>tucorreo@gmail.com</strong>. Usa el correo de tu cuenta de Google / Play Store.');
+        input.focus();
+        return;
+      }
+      testerBusy = true;
+      btn.disabled = true;
+      var btnText = btn.textContent;
+      btn.textContent = 'Enviando…';
+      testerSay('', 'Guardando tu solicitud…');
+      function done(kind, html){
+        testerBusy = false;
+        btn.disabled = false;
+        btn.textContent = btnText;
+        testerSay(kind, html);
+      }
+      function yaEsta(){
+        done('ok', 'Ese correo <strong>ya está en la lista</strong> 😊 Te avisaremos en cuanto puedas descargar Directo desde Play Store.');
+      }
+      function fallo(){
+        done('err', 'Uy, no pudimos guardar tu solicitud ahorita. Inténtalo de nuevo en un momento — o entra ya con el APK del botón amarillo de arriba.');
+      }
+      var idToken = null;
+      // 1) Sesión anónima
+      fetchTimeout('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB_API_KEY, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({returnSecureToken: true})
+      }, 15000).then(function(r){
+        if(!r.ok) throw new Error('auth ' + r.status);
+        return r.json();
+      }).then(function(auth){
+        idToken = auth.idToken;
+        // 2) Crear la solicitud (id = correo en minúsculas: sin duplicados)
+        var url = 'https://firestore.googleapis.com/v1/projects/directo-6f2bc/databases/(default)/documents/solicitudes?documentId=' + encodeURIComponent(correo);
+        return fetchTimeout(url, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken},
+          body: JSON.stringify({fields: {
+            correo: {stringValue: correo},
+            fecha: {timestampValue: new Date().toISOString()},
+            estado: {stringValue: 'pendiente'},
+            origen: {stringValue: 'pagina'}
+          }})
+        }, 15000);
+      }).then(function(r){
+        if(r.status === 200){
+          input.value = '';
+          done('ok', '¡Listo! Te avisaremos a tu correo 📩 En cuanto la prueba abra, te llega el enlace para descargar Directo desde Play Store.');
+        } else if(r.status === 409){
+          yaEsta();
+        } else if(r.status === 403 && idToken){
+          // Puede ser que el correo ya exista: lo confirmamos leyendo el documento
+          var docUrl = 'https://firestore.googleapis.com/v1/projects/directo-6f2bc/databases/(default)/documents/solicitudes/' + encodeURIComponent(correo);
+          return fetchTimeout(docUrl, {headers: {'Authorization': 'Bearer ' + idToken}}, 15000)
+            .then(function(gr){ if(gr.status === 200){ yaEsta(); } else { fallo(); } })
+            .catch(fallo);
+        } else {
+          fallo();
+        }
+      }).catch(function(){
+        done('err', 'Uy, no pudimos guardar tu solicitud ahorita. Revisa tu conexión e inténtalo de nuevo — o entra ya con el APK del botón amarillo de arriba.');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
